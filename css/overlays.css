@@ -1,0 +1,178 @@
+/* ═══════════════════ UX Overlays (Pause/Settings/Help) ═══════════════════ */
+.ux-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(10px) saturate(1.25);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    pointer-events: auto;
+    contain: layout paint;
+    will-change: opacity;
+}
+
+.ux-overlay.show { display: flex; }
+
+.ux-panel {
+    width: min(560px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    border-radius: var(--tu-glass-radius);
+    background: var(--tu-glass-bg);
+    border: 1px solid var(--tu-glass-border);
+    box-shadow: var(--tu-glass-shadow), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    backdrop-filter: blur(var(--tu-glass-blur)) saturate(1.25);
+    -webkit-backdrop-filter: blur(var(--tu-glass-blur)) saturate(1.25);
+    position: relative;
+}
+
+/* Inner highlight */
+.ux-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+    opacity: 0.85;
+    mix-blend-mode: screen;
+}
+
+.ux-title {
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.ux-title h2 {
+    color: var(--tu-text);
+    letter-spacing: 0.3px;
+}
+
+/* Buttons */
+.ux-action {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--tu-text);
+    backdrop-filter: blur(12px) saturate(1.15);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.ux-action:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.26);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+}
+
+.ux-action:active { transform: translateY(0px); }
+
+.ux-action.primary {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.58), rgba(253, 121, 168, 0.22));
+    border-color: rgba(162, 155, 254, 0.56);
+}
+
+/* Close buttons */
+.ux-close,
+.inv-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--tu-text);
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
+}
+
+.ux-close:hover,
+.inv-close-btn:hover {
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+/* Form controls */
+.ux-panel select,
+.ux-panel input[type="text"],
+.ux-panel input[type="number"] {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--tu-text);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.ux-panel small { color: var(--tu-muted); }
+
+/* Range slider */
+.ux-panel input[type="range"] {
+    accent-color: rgba(162, 155, 254, 0.95);
+}
+
+.ux-panel input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ux-panel input[type="range"]::-webkit-slider-thumb {
+    width: 18px; height: 18px;
+    margin-top: -6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+body.tu-modal-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+}
+
+/* Rotate hint */
+#rotate-hint {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0c0c1e, #1a1a2e);
+    z-index: 2000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+#rotate-hint .icon {
+    font-size: 80px;
+    animation: rotatePhone 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px var(--secondary));
+}
+
+#rotate-hint p {
+    margin-top: 30px;
+    font-size: 18px;
+    color: var(--secondary);
+    letter-spacing: 1px;
+}
+
+@keyframes rotatePhone {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+}
+
+@media (orientation: portrait) {
+    html.is-mobile #rotate-hint { display: flex; }
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+    #rotate-hint { display: flex; }
+}
+
+/* Help panel device-specific */
+#help-overlay .help-mobile { display: none; }
+html.is-mobile #help-overlay .help-mobile { display: grid; }
+html.is-mobile #help-overlay .help-desktop { display: none; }

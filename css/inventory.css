@@ -1,0 +1,68 @@
+/* ═══════════════════ Inventory UI ═══════════════════ */
+/* Inventory slots */
+.inv-slot {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    contain: layout style paint;
+}
+
+.inv-slot:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Inventory buttons */
+.inv-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--tu-text);
+    backdrop-filter: blur(12px) saturate(1.15);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.inv-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.26);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+}
+
+.inv-btn:active { transform: translateY(0px); }
+
+.inv-btn.primary {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.58), rgba(253, 121, 168, 0.22));
+    border-color: rgba(162, 155, 254, 0.56);
+}
+
+/* Inventory panel */
+#inventory-panel {
+    background: var(--tu-glass-bg);
+    border: 1px solid var(--tu-glass-border);
+    border-radius: var(--tu-glass-radius);
+    box-shadow: var(--tu-glass-shadow), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    backdrop-filter: blur(var(--tu-glass-blur)) saturate(1.25);
+    -webkit-backdrop-filter: blur(var(--tu-glass-blur)) saturate(1.25);
+    position: relative;
+}
+
+#inventory-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+    opacity: 0.85;
+    mix-blend-mode: screen;
+}
+
+/* Craft grid items */
+.craft-grid .craft-item,
+.craft-grid button {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
